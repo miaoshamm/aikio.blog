@@ -4,8 +4,8 @@ import HeaderLink from './HeaderLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { withBase } from '../utils/paths';
 
-const skipLinkLabel = 'Skip to content';
-const navAriaLabel = 'Primary navigation';
+const skipLinkLabel = '跳转到主要内容';
+const navAriaLabel = '主导航';
 const headerTitle = config.site.logoLabel || config.site.title;
 const navItems = config.nav;
 ---
@@ -13,7 +13,10 @@ const navItems = config.nav;
 <a href="#main-content" class="skip-link" tabindex="0">{skipLinkLabel}</a>
 <header class="site-header glass">
   <nav class="nav-inner" aria-label={navAriaLabel}>
-    <a href={withBase('/')} class="nav-logo">{headerTitle}</a>
+    <a href={withBase('/')} class="nav-logo" aria-label={`${headerTitle}首页`}>
+      <img src={withBase('/site-logo.jpg')} width="40" height="40" alt="" class="nav-logo-image" />
+      <span>{headerTitle}</span>
+    </a>
     <div class="nav-right">
       <div class="nav-links">
         {navItems.map((item) => <HeaderLink href={item.href}>{item.label}</HeaderLink>)}
@@ -127,6 +130,9 @@ const navItems = config.nav;
 }
 
 .nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   font-size: var(--text-headline);
   font-weight: var(--weight-semibold);
   color: var(--label-primary);
@@ -135,6 +141,13 @@ const navItems = config.nav;
   transition:
     color var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out);
+}
+
+.nav-logo-image {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .nav-logo:hover {

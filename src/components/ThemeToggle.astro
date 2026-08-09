@@ -5,9 +5,9 @@
   type="button"
   class="theme-toggle"
   id="theme-toggle"
-  aria-label="Toggle dark mode"
+  aria-label="切换深色模式"
   aria-pressed="false"
-  title="Toggle dark mode"
+  title="切换深色模式"
 >
   <svg
     class="theme-icon"
@@ -33,7 +33,9 @@
 
       const syncAriaPressed = (dark) => {
         btn.setAttribute('aria-pressed', String(dark));
-        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        const label = dark ? '切换浅色模式' : '切换深色模式';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
       };
 
       syncAriaPressed(root.getAttribute('data-theme') === 'dark');

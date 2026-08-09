@@ -4,13 +4,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/paths';
 ---
 
-<BaseLayout title="Search" description="Search posts" robots="noindex, follow">
+<BaseLayout title="搜索" description="搜索文章" robots="noindex, follow">
   <main id="main-content" class="search-main">
     <div class="search-header">
-      <h1 class="search-title">Search</h1>
+      <h1 class="search-title">搜索</h1>
     </div>
     <div id="search" class="search-ui" aria-busy="true">
-      <p class="search-loading" role="status">Loading search...</p>
+      <p class="search-loading" role="status">正在加载搜索……</p>
       <noscript>
         <style>
           .search-loading {
@@ -18,7 +18,7 @@ import { withBase } from '../utils/paths';
           }
         </style>
         <p class="search-fallback">
-          Search needs JavaScript. Browse the <a href={withBase('/posts/')}>posts archive</a> instead.
+          搜索功能需要启用 JavaScript，你也可以直接浏览<a href={withBase('/posts/')}>文章归档</a>。
         </p>
       </noscript>
     </div>

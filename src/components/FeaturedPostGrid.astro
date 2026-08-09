@@ -1,5 +1,4 @@
 ---
-import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 import { withBase } from '../utils/paths';
@@ -14,27 +13,6 @@ type Props = {
 
 const { posts, basePath = '/posts', variant = 'home' } = Astro.props;
 const postSlug = (id: string) => id;
-const placeholderEntries = await Promise.all(
-  posts.map(
-    async (post) =>
-      [
-        post.id,
-        post.data.heroImage
-          ? (
-              await getImage({
-                src: post.data.heroImage,
-                width: 48,
-                format: 'webp',
-                quality: 28,
-              })
-            ).src
-          : undefined,
-      ] as const
-  )
-);
-const imagePlaceholderById = new Map<string, string | undefined>(placeholderEntries);
-const imagePlaceholderStyle = (src: string | undefined) =>
-  src ? `--tone-image-placeholder: url("${src}");` : undefined;
 ---
 
 <div class:list={['featured-post-grid', `featured-post-grid--${variant}`]}>
@@ -46,20 +24,14 @@ const imagePlaceholderStyle = (src: string | undefined) =>
       >
         <div
           class="featured-post-card-media"
-          style={imagePlaceholderStyle(imagePlaceholderById.get(post.id))}
         >
           {post.data.heroImage ? (
-            <Image
+            <img
               src={post.data.heroImage}
               alt={post.data.title}
               class="featured-post-card-img"
-              widths={[320, 480, 700, 960, 1280, 1600]}
-              sizes={
-                index > 0
-                  ? '(max-width: 339px) calc(100vw - 32px), (max-width: 600px) calc((100vw - 44px) / 2), (max-width: 900px) 32rem, 45vw'
-                  : '(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 32rem, 45vw'
-              }
-              quality={88}
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             <div class="featured-post-card-placeholder" />

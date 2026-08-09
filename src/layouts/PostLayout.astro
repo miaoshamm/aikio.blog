@@ -24,6 +24,8 @@ const {
   pubDate,
   updatedDate,
   heroImage,
+  category,
+  tags,
   readingTime,
   focusEffect,
   relatedPosts = [],
@@ -44,7 +46,7 @@ const jsonLd = serializeScriptJson({
   datePublished: pubDateISO,
   ...(updatedDateISO && { dateModified: updatedDateISO }),
   url: canonicalURL.href,
-  ...(heroImage && { image: new URL(heroImage.src, Astro.site).href }),
+  ...(heroImage && { image: new URL(withBase(heroImage), Astro.site).href }),
   author: { '@type': 'Person', name: SITE_AUTHOR },
   publisher: { '@type': 'Organization', name: SITE_TITLE },
   inLanguage: SITE_LANG,
@@ -54,7 +56,7 @@ const jsonLd = serializeScriptJson({
 <BaseLayout
   title={title}
   description={description}
-  image={heroImage}
+  ogImageUrl={heroImage}
   type="article"
   pubDate={pubDateISO}
   updatedDate={updatedDateISO}
@@ -95,6 +97,12 @@ const jsonLd = serializeScriptJson({
         </div>
         <h1 class="post-title" data-pagefind-meta="title">{title}</h1>
         {description && <p class="post-description">{description}</p>}
+        {(category || tags.length > 0) && (
+          <div class="post-taxonomy" aria-label="文章分类与标签">
+            {category && <span class="post-category">{category}</span>}
+            {tags.map((tag) => <span class="post-tag">#{tag}</span>)}
+          </div>
+        )}
       </header>
 
       <div class="post-divider"></div>

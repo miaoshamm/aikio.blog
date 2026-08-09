@@ -153,7 +153,7 @@ const Heading = headingLevel;
           class="feed-item"
           data-feed-item
           data-category={post.data.category ?? ''}
-          data-search={`${post.data.title} ${post.data.description} ${post.data.category ?? ''}`.toLocaleLowerCase()}
+          data-search={`${post.data.title} ${post.data.description} ${post.data.category ?? ''} ${post.data.tags.join(' ')}`.toLocaleLowerCase()}
           data-index={index}
         >
           <a href={withBase(`${basePath}/${postSlug(post.id)}/`)} class="feed-link">
@@ -161,9 +161,10 @@ const Heading = headingLevel;
             <div class="feed-body">
               <Heading class="feed-title">{post.data.title}</Heading>
               {post.data.description && <p class="feed-desc">{post.data.description}</p>}
-              {post.data.category && (
+              {(post.data.category || post.data.tags.length > 0) && (
                 <div class="feed-meta">
-                  <span class="feed-category">{post.data.category}</span>
+                  {post.data.category && <span class="feed-category">{post.data.category}</span>}
+                  {post.data.tags.slice(0, 3).map((tag) => <span class="feed-tag">#{tag}</span>)}
                 </div>
               )}
             </div>
@@ -573,6 +574,11 @@ const Heading = headingLevel;
   color: var(--color-blue);
   font-size: var(--text-caption-2);
   font-weight: 550;
+}
+
+.feed-tag {
+  color: var(--label-tertiary);
+  font-size: var(--text-caption-2);
 }
 
 .feed-arrow {

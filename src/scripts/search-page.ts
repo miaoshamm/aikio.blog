@@ -65,14 +65,14 @@ async function initSearchPage() {
       element: '#search',
       showSubResults: true,
       translations: {
-        placeholder: 'Search posts...',
-        zero_results: 'No results for [QUERY]',
+        placeholder: '搜索文章……',
+        zero_results: '没有找到与 [QUERY] 相关的结果',
       },
     });
     el.setAttribute('aria-busy', 'false');
   } catch {
     el.setAttribute('aria-busy', 'false');
-    el.textContent = 'Search is available after a production build.';
+    el.textContent = '全文搜索功能将在生产构建后可用。';
   }
 }
 

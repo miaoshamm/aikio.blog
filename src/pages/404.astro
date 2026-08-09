@@ -5,8 +5,8 @@ import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout
-  title="Page not found"
-  description="The page you requested does not exist."
+  title="页面未找到"
+  description="你访问的页面不存在。"
   robots="noindex, follow"
   canonicalUrl={withBase('/404.html')}
   pageUrl={withBase('/404.html')}
@@ -14,11 +14,11 @@ import { withBase } from '../utils/paths';
   <main class="not-found-main" id="main-content">
     <div class="not-found-inner">
       <p class="not-found-code">404</p>
-      <h1 class="not-found-title">Page not found</h1>
-      <p class="not-found-desc">The URL may be wrong, or the page may have been removed.</p>
+      <h1 class="not-found-title">页面未找到</h1>
+      <p class="not-found-desc">网址可能有误，或者该页面已经被删除。</p>
       <div class="not-found-actions">
-        <a href={withBase('/')} class="btn btn-primary">Home</a>
-        <a href={withBase('/posts')} class="btn btn-secondary">All posts</a>
+        <a href={withBase('/')} class="btn btn-primary">返回首页</a>
+        <a href={withBase('/posts')} class="btn btn-secondary">所有文章</a>
       </div>
     </div>
   </main>

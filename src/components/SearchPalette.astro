@@ -10,12 +10,12 @@ const posts = (await getCollection('posts'))
 const items = posts.map((post) => ({
   title: post.data.title,
   description: post.data.description,
-  category: post.data.category ?? 'Post',
+  category: post.data.category ?? '文章',
   href: withBase(`/posts/${post.id}/`),
 }));
 ---
 
-<dialog class="search-palette" data-search-palette aria-label="Search posts">
+<dialog class="search-palette" data-search-palette aria-label="搜索文章">
   <div class="search-palette-panel">
     <div class="search-palette-field">
       <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -25,11 +25,11 @@ const items = posts.map((post) => ({
       <input
         type="search"
         data-search-palette-input
-        placeholder="Search posts"
+        placeholder="搜索文章"
         autocomplete="off"
-        aria-label="Search posts"
+        aria-label="搜索文章"
       />
-      <button class="search-palette-close" type="button" data-search-palette-close aria-label="Close search">
+      <button class="search-palette-close" type="button" data-search-palette-close aria-label="关闭搜索">
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="M5 5l10 10M15 5 5 15"></path>
         </svg>

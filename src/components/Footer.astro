@@ -15,7 +15,7 @@ const footerLinks = config.footerNav.filter((item) => item.href !== '/');
     </p>
     {
       footerLinks.length > 0 && (
-        <nav class="footer-links" aria-label="Footer navigation">
+        <nav class="footer-links" aria-label="页脚导航">
           {footerLinks.map((item) => (
             <a
               href={withBase(item.href)}

@@ -1,6 +1,5 @@
 ---
 import '../styles/pages/home.css';
-import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import FeaturedPostGrid from '../components/FeaturedPostGrid.astro';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -47,17 +46,6 @@ const pinnedGridPosts = gridCandidates
   });
 const fallbackGridPosts = gridCandidates.filter((post) => !post.data.homeOrder);
 const gridPosts = [...pinnedGridPosts, ...fallbackGridPosts].slice(0, 3);
-const featuredPlaceholder = featured?.data.heroImage
-  ? await getImage({
-      src: featured.data.heroImage,
-      width: 48,
-      format: 'webp',
-      quality: 28,
-    })
-  : undefined;
-const featuredPlaceholderStyle = featuredPlaceholder
-  ? `--tone-image-placeholder: url("${featuredPlaceholder.src}");`
-  : undefined;
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -78,7 +66,7 @@ const featuredPlaceholderStyle = featuredPlaceholder
 
       {
         heroPosts.length > 0 && (
-          <nav class="hero-recent" aria-label="Selected posts">
+          <nav class="hero-recent" aria-label="精选文章">
             <div class="hero-recent-list">
               {
                 heroPosts.map((post) => {
@@ -123,16 +111,14 @@ const featuredPlaceholderStyle = featuredPlaceholder
               )}
               <span class="featured-cta">{tr.readLink}</span>
             </div>
-            <div class="featured-thumb-wrap" style={featuredPlaceholderStyle}>
+            <div class="featured-thumb-wrap">
               {featured.data.heroImage ? (
-                <Image
+                <img
                   src={featured.data.heroImage}
                   alt={featured.data.title}
                   class="featured-thumb"
-                  widths={[400, 720, 960, 1280]}
-                  sizes="(max-width: 600px) calc(100vw - 32px), 360px"
-                  quality={88}
                   loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <div class="featured-thumb card-img-placeholder" />
